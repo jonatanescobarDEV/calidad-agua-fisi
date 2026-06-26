@@ -24,18 +24,20 @@
     --btn-blue-hover: #2563EB;
 }
 
+/* Evitar el scroll horizontal general */
 body { 
     background-color: var(--bg-main); 
     padding: 20px; 
     color: var(--text-main); 
+    overflow-x: hidden; 
 }
 
 .dashboard-container {
-    /* CAMBIO: Aumentamos a 1400px para que ocupe más pantalla y no se vea vacío */
     max-width: 1400px;
     margin: 0 auto;
     background: var(--bg-main);
     border-radius: 12px;
+    width: 100%; /* Asegura que no sobrepase la pantalla */
 }
 
 /* --- CABECERA --- */
@@ -50,6 +52,7 @@ header {
     gap: 15px;
 }
 
+.logo-area { display: flex; flex-direction: column; }
 .logo-area h1 { color: var(--text-main); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px;}
 .logo-area p { color: var(--text-sec); font-size: 0.9rem; margin-top: 4px; }
 
@@ -111,16 +114,15 @@ header {
 /* --- TARJETAS (VELOCÍMETROS EN VIVO) --- */
 .cards-grid {
     display: grid;
-    /* CAMBIO: Fuerza 2 columnas iguales (2x2) */
     grid-template-columns: repeat(2, 1fr); 
-    gap: 30px; /* Espacio más grande entre tarjetas */
+    gap: 30px; 
     margin-bottom: 30px;
 }
 
 .card {
     background: var(--bg-card);
     border-radius: 12px;
-    padding: 35px 20px; /* Más espacio interno para que se vean grandes */
+    padding: 35px 20px; 
     box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     border: 1px solid var(--border-color);
     text-align: center;
@@ -130,11 +132,23 @@ header {
 }
 .card:hover { transform: translateY(-5px); }
 
-/* CAMBIO: Textos más grandes para combinar con el nuevo tamaño */
 .card h3 { color: var(--text-sec); font-size: 1.1rem; letter-spacing: 1.5px; margin-bottom: 20px; font-weight: 600;}
 
-.gauge-container { position: relative; width: 100%; height: 160px; display: flex; justify-content: center; } /* Gráfico más alto */
-.gauge-text { position: absolute; bottom: 0; font-size: 2.8rem; font-weight: 700; display: flex; align-items: baseline; gap: 5px;} /* Números gigantes */
+.gauge-container { position: relative; width: 100%; height: 160px; display: flex; justify-content: center; }
+
+/* Centrado absoluto perfecto para los números */
+.gauge-text { 
+    position: absolute; 
+    bottom: 0; 
+    left: 50%;
+    transform: translateX(-50%); 
+    font-size: 2.8rem; 
+    font-weight: 700; 
+    display: flex; 
+    align-items: baseline; 
+    gap: 5px;
+    white-space: nowrap;
+} 
 .gauge-unit { font-size: 1.2rem; color: var(--text-sec); font-weight: 400;}
 
 .text-temp { color: var(--neon-orange); text-shadow: 0 0 10px rgba(251, 146, 60, 0.3); }
@@ -167,19 +181,8 @@ header {
     max-width: 400px;
     transition: all 0.3s;
 }
-.normal { 
-    background-color: rgba(16, 185, 129, 0.1); 
-    color: var(--ok-green); 
-    border: 1px solid var(--ok-green); 
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
-}
-.alert { 
-    background-color: rgba(239, 68, 68, 0.1); 
-    color: var(--alert-red); 
-    border: 1px solid var(--alert-red);
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
-    animation: pulseAlert 1.5s infinite;
-}
+.normal { background-color: rgba(16, 185, 129, 0.1); color: var(--ok-green); border: 1px solid var(--ok-green); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+.alert { background-color: rgba(239, 68, 68, 0.1); color: var(--alert-red); border: 1px solid var(--alert-red); box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); animation: pulseAlert 1.5s infinite; }
 .waiting { background-color: var(--border-color); color: var(--text-sec); }
 
 @keyframes pulseAlert {
@@ -190,27 +193,14 @@ header {
 
 /* --- GRÁFICOS HISTÓRICOS --- */
 .chart-section-title { color: var(--text-sec); margin-bottom: 20px; text-align: center; font-weight: 400;}
-.charts-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Cuadrícula 2x2 */
-    gap: 30px;
-}
-.chart-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 20px;
-    height: 300px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    page-break-inside: avoid;
-    break-inside: avoid;
-}
+.charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.chart-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; height: 300px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); page-break-inside: avoid; break-inside: avoid; }
 
 /* --- CLASE EXCLUSIVA PARA BLOQUEAR EL DISEÑO AL EXPORTAR A PDF --- */
 .pdf-export-mode {
     background-color: #0F172A !important;
     padding: 20px !important;
-    width: 1400px !important; /* CAMBIO: Forza el nuevo ancho amplio de PC */
+    width: 1400px !important; 
     margin: 0 auto !important;
 }
 .pdf-export-mode .card, 
@@ -223,14 +213,36 @@ header {
     break-inside: avoid !important;
 }
 
-/* --- RESPONSIVE MEDIA QUERIES --- */
-@media (max-width: 800px) {
-    /* Si abren desde celular, ambas secciones se apilan 1x1 y son funcionales */
-    .charts-grid, .cards-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-    header { flex-direction: column; text-align: center; }
-    .controls { justify-content: center; width: 100%;}
-    .tabs { justify-content: center; }
-    .card { padding: 25px 10px; }
+/* =======================================================
+   NUEVO MEDIA QUERY PARA CELULARES (DISEÑO 100% CENTRADO)
+   ======================================================= */
+@media (max-width: 768px) {
+    /* Dar un poco más de espacio reduciendo el padding de las esquinas */
+    body { padding: 10px; }
+    
+    /* Convertir la cuadrícula en 1 sola columna para gráficos y tarjetas */
+    .charts-grid, .cards-grid { grid-template-columns: 1fr; gap: 20px; }
+    
+    /* Centrar absolutamente todo en la cabecera */
+    header { flex-direction: column; align-items: center; text-align: center; gap: 15px; }
+    .logo-area { align-items: center; width: 100%; text-align: center;}
+    .logo-area h1 { font-size: 1.4rem; text-align: center; }
+    .logo-area p { text-align: center; }
+    
+    /* Apilar los controles y hacerlos de ancho completo */
+    .controls { flex-direction: column; width: 100%; gap: 10px; }
+    .connection-status { width: 100%; justify-content: center; }
+    .btn-export { width: 100%; }
+    
+    /* Apilar las pestañas si es necesario */
+    .tabs { justify-content: center; width: 100%; }
+    
+    /* Ajustes críticos para las tarjetas y los medidores (evita el desbordamiento) */
+    .card { padding: 25px 15px; width: 100%; max-width: 100%; overflow: hidden; }
+    .gauge-container { height: 140px; width: 100%; max-width: 100%; }
+    .gauge-text { font-size: 2.2rem; }
+    .gauge-unit { font-size: 1rem; }
+    
+    /* Adaptar el botón de diagnóstico */
+    .status-badge { width: 100%; padding: 15px 10px; font-size: 1rem; }
 }

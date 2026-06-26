@@ -1,7 +1,5 @@
-// js/main.js
 import { database, ref, onValue } from './firebase-app.js';
 
-// --- CONFIGURACIÓN GLOBAL DE CHART.JS PARA MODO OSCURO ---
 Chart.defaults.color = '#94A3B8';
 Chart.defaults.font.family = "'Space Grotesk', sans-serif";
 
@@ -9,7 +7,7 @@ Chart.defaults.font.family = "'Space Grotesk', sans-serif";
 const gaugeOptions = {
     responsive: true, 
     maintainAspectRatio: false, 
-    cutout: '80%', /* Ligeramente más grueso para verse bien en tamaño grande */
+    cutout: '80%', 
     rotation: 270, 
     circumference: 180,
     plugins: { tooltip: { enabled: false }, legend: { display: false } },
@@ -132,7 +130,7 @@ window.switchTab = function(tabId) {
     event.currentTarget.classList.add('active');
 };
 
-// --- 5. EXPORTAR REPORTE A PDF (ACTUALIZADO AL NUEVO ANCHO GIGANTE) ---
+// --- 5. EXPORTAR REPORTE A PDF ---
 window.exportarPDF = function() {
     const element = document.getElementById('reporte-contenido');
     
@@ -147,7 +145,7 @@ window.exportarPDF = function() {
             scale: 2, 
             useCORS: true, 
             backgroundColor: "#0F172A", 
-            windowWidth: 1400 // CAMBIO: Ahora simula la pantalla gigante de 1400px
+            windowWidth: 1400 
         },
         jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
     };
